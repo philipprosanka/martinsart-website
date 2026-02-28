@@ -145,188 +145,40 @@ a.contact-value {
     gap: 20px;
 }
 
-.footer-link {
-    background: rgba(0, 102, 204, 0.1);
-    border: 1px solid rgba(0, 102, 204, 0.3);
-    color: #0066cc;
-    cursor: pointer;
-    font-size: 0.95rem;
-    padding: 8px 16px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    font-weight: 500;
-}
-
-.footer-link:hover {
-    background: rgba(0, 102, 204, 0.15);
-    border-color: rgba(0, 102, 204, 0.5);
-    color: #0052a3;
-}
-
-.footer-link:active {
-    background: rgba(0, 102, 204, 0.2);
-    transform: scale(0.98);
+.footer-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #999;
 }
 
 .footer-links {
     display: flex;
-    gap: 12px;
+    gap: 16px;
     align-items: center;
 }
 
-.impressum-section ul {
-    margin: 12px 0;
-    padding-left: 24px;
-    color: #555;
-    font-size: 0.95rem;
-    line-height: 1.6;
+.footer-link {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0;
+    transition: color 0.3s ease;
+    font-weight: normal;
 }
 
-.impressum-section ul li {
-    margin-bottom: 8px;
+.footer-link:hover {
+    color: #0066cc;
 }
 
 @media (max-width: 600px) {
     .footer-content {
         flex-direction: column;
         text-align: center;
-        gap: 15px;
+        gap: 12px;
     }
-}
-
-/* Impressum Modal Content */
-.modal-content.impressum-content {
-    grid-template-columns: 1fr;
-    max-width: 600px;
-    padding: 24px;
-}
-
-.impressum-wrapper {
-    width: 100%;
-}
-
-.impressum-wrapper h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    font-size: 1.4rem;
-    color: #333;
-}
-
-.impressum-section {
-    margin-bottom: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #eee;
-}
-
-.impressum-section:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.impressum-section h3 {
-    font-size: 1.1rem;
-    color: #333;
-    margin: 0 0 12px 0;
-}
-
-.impressum-section p {
-    margin: 0;
-    line-height: 1.6;
-    color: #555;
-    font-size: 0.95rem;
-}
-
-.impressum-section a {
-    color: #0066cc;
-    text-decoration: none;
-}
-
-.impressum-section a:hover {
-    text-decoration: underline;
-}
-
-/* Responsive Design */
-@media (max-width: 1024px) {
-    .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
+    .footer-links {
+        justify-content: center;
     }
-    
-    .contact-info-card,
-    .qr-code-card {
-        padding: 30px;
-    }
-}
-
-@media (max-width: 768px) {
-    .contact-info-card h2 {
-        font-size: 24px;
-    }
-    
-    .contact-icon {
-        width: 40px;
-        height: 40px;
-    }
-    
-    .contact-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-    
-    .contact-value {
-        font-size: 15px;
-    }
-    
-    .qr-code-image {
-        width: 180px;
-        height: 180px;
-    }
-    
-    .qr-code-card {
-        padding: 25px;
-    }
-}
-
-/* Impressum und Footer-Link */
-.impressum-container {
-	max-width: 800px;
-	margin: 60px auto;
-	padding: 40px;
-	line-height: 1.8;
-}
-
-.impressum-section {
-	margin-bottom: 30px;
-}
-
-.impressum-section h2,
-.impressum-section h3 {
-	color: #333;
-	margin-bottom: 15px;
-	font-size: 1.2em;
-}
-
-.impressum-section a {
-	color: #0066cc;
-	text-decoration: none;
-}
-
-.impressum-section a:hover {
-	text-decoration: underline;
-}
-
-footer .impressum-link {
-	font-size: 0.9em;
-	color: #666;
-}
-
-footer a {
-	color: #0066cc;
-	text-decoration: none;
-	transition: color 0.3s ease;
-}
-
-footer a:hover {
-	color: #0052a3;
 }
