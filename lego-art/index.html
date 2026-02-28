@@ -488,11 +488,167 @@
 		</div>
 	</section>
 
-	<footer class="footer">
-		<div class="container">
-			<p>© 2026 MartinsArt. Alle Rechte vorbehalten.</p>
-		</div>
-	</footer>
+	
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 MartinsArt. Alle Rechte vorbehalten.</p>
+                <button class="footer-link" onclick="document.getElementById('impressumModal').classList.add('active')">Impressum</button>
+				<button class="footer-link" onclick="document.getElementById('datenschutzModal').classList.add('active')">Datenschutz</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Impressum Modal -->
+    <div class="modal" id="impressumModal">
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+        <div class="modal-content impressum-content">
+            <div class="impressum-wrapper">
+                <h2>Impressum</h2>
+                
+                <section class="impressum-section">
+                    <h3>Angaben gemäß § 5 TMG</h3>
+                    <p>
+                        Martin Rosanka<br>
+                        Sachsenring 65<br>
+                        94315 Straubing<br>
+                        Deutschland
+                    </p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>Kontakt</h3>
+                    <p>
+                        Telefon: <a href="tel:+4915158752316">+49 151 58752316</a><br>
+                        E-Mail: <a href="mailto:m.rosanka@t-online.de">m.rosanka@t-online.de</a>
+                    </p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+                    <p>
+                        Martin Rosanka<br>
+                        Sachsenring 65<br>
+                        94315 Straubing<br>
+                        Deutschland
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+
+
+ <div class="modal" id="datenschutzModal">
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+        <div class="modal-content impressum-content">
+            <div class="impressum-wrapper">
+                <h2>Datenschutzerklärung</h2>
+                
+                <section class="impressum-section">
+                    <h3>1. Verantwortlicher</h3>
+                    <p>
+                        Martin Rosanka<br>
+                        Sachsenring 65<br>
+                        94315 Straubing<br>
+                        Deutschland<br>
+                        E-Mail: <a href="mailto:m.rosanka@t-online.de">m.rosanka@t-online.de</a><br>
+                        Telefon: <a href="tel:+4915158752316">+49 151 58752316</a>
+                    </p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>2. Hosting</h3>
+                    <p>Diese Website wird bei Netlify gehostet. Der Anbieter verarbeitet personenbezogene Daten (z. B. IP-Adressen) in sogenannten Server-Logfiles zur Sicherstellung des technischen Betriebs und der Sicherheit der Website.</p>
+                    <p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren und stabilen Betrieb der Website).</p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>3. SSL- bzw. TLS-Verschlüsselung</h3>
+                    <p>Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://" in der Adresszeile des Browsers.</p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>4. Server-Log-Dateien</h3>
+                    <p>Der Hosting-Anbieter erhebt und speichert automatisch Informationen in sogenannten Server-Log-Dateien, die Ihr Browser automatisch übermittelt. Dies sind z. B.:</p>
+                    <ul>
+                        <li>Browsertyp und Browserversion</li>
+                        <li>verwendetes Betriebssystem</li>
+                        <li>Referrer URL</li>
+                        <li>Hostname des zugreifenden Rechners</li>
+                        <li>Uhrzeit der Serveranfrage</li>
+                        <li>IP-Adresse</li>
+                    </ul>
+                    <p>Diese Daten sind nicht bestimmten Personen zuordenbar und werden nicht mit anderen Datenquellen zusammengeführt.</p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>5. Einsatz von Simple Analytics</h3>
+                    <p>Diese Website nutzt Simple Analytics zur statistischen Auswertung der Besucherzugriffe.</p>
+                    <p>Simple Analytics arbeitet ohne Cookies und erstellt keine Nutzerprofile. Es werden keine personenbezogenen Daten dauerhaft gespeichert. Die Erhebung erfolgt in anonymisierter Form.</p>
+                    <p>Die Nutzung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Analyse und Optimierung des Webangebots).</p>
+                    <p>Weitere Informationen: <a href="https://simpleanalytics.com" target="_blank" rel="noopener noreferrer">https://simpleanalytics.com</a></p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>6. Kontaktformular (Web3Forms)</h3>
+                    <p>Für die Bereitstellung des Kontaktformulars wird der Dienst Web3Forms genutzt.</p>
+                    <p>Wenn Sie das Kontaktformular verwenden, werden die von Ihnen eingegebenen Daten (z. B. Name, E-Mail-Adresse, Nachricht) an Web3Forms übermittelt und dort zur Bearbeitung Ihrer Anfrage verarbeitet.</p>
+                    <p>Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer effizienten Bearbeitung von Anfragen).</p>
+                    <p>Weitere Informationen zum Datenschutz bei Web3Forms: <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">https://web3forms.com/privacy</a></p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>7. Rechte der betroffenen Person</h3>
+                    <p>Sie haben jederzeit das Recht auf:</p>
+                    <ul>
+                        <li>Auskunft gemäß Art. 15 DSGVO</li>
+                        <li>Berichtigung gemäß Art. 16 DSGVO</li>
+                        <li>Löschung gemäß Art. 17 DSGVO</li>
+                        <li>Einschränkung der Verarbeitung gemäß Art. 18 DSGVO</li>
+                        <li>Datenübertragbarkeit gemäß Art. 20 DSGVO</li>
+                        <li>Widerspruch gegen die Verarbeitung gemäß Art. 21 DSGVO</li>
+                    </ul>
+                    <p>Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde zu.</p>
+                </section>
+                
+                <section class="impressum-section">
+                    <h3>8. Hinweise</h3>
+                    <ul>
+                        <li>Kontaktformular nur über HTTPS verwenden</li>
+                        <li>Keine IP-Speicherung im Frontend</li>
+                        <li>Datenübertragung an Drittanbieter (Web3Forms) erfolgt in anonymisierter Form soweit möglich</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+        const impressumModal = document.getElementById('impressumModal');
+        impressumModal.querySelector('.modal-close').addEventListener('click', () => {
+            impressumModal.classList.remove('active');
+        });
+        impressumModal.addEventListener('click', (e) => {
+            if (e.target === impressumModal) impressumModal.classList.remove('active');
+        });
+    </script>
+
+	 <script>
+       
+        
+        const datenschutzModal = document.getElementById('datenschutzModal');
+        datenschutzModal.querySelector('.modal-close').addEventListener('click', () => {
+            datenschutzModal.classList.remove('active');
+        });
+        datenschutzModal.addEventListener('click', (e) => {
+            if (e.target === datenschutzModal) datenschutzModal.classList.remove('active');
+        });
+    </script>
+
 
 	<!-- Modal for enlarged image -->
 	<div class="modal" id="imageModal">
@@ -511,6 +667,5 @@
 
 	<script src="script.js"></script>
 <script async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
-
 </body>
 </html>
