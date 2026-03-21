@@ -4,7 +4,83 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>MartinsArt — Kunstgalerie</title>
+
+	<!-- ===== SEO: Title & Meta ===== -->
+	<title>MartinsArt – Kunst aus Straubing &amp; Regensburg | Handgefertigte Bausteinkunst</title>
+	<meta name="description" content="Handgefertigte Kunstwerke von Martin Rosanka – Wahrzeichen aus Straubing und Regensburg als einzigartige Unikate. Kaufen, verschenken oder auf Wunsch anfertigen lassen." />
+	<meta name="keywords" content="Kunst, Bausteinkunst, handgefertigt, Straubing, Regensburg, Kunstwerk, Portfolio, kreativ, Unikat, Stadtturm, Dom, Wahrzeichen, Geschenk, Maßanfertigung, MartinsArt, Martin Rosanka" />
+	<meta name="author" content="Martin Rosanka" />
+	<meta name="robots" content="index, follow" />
+	<link rel="canonical" href="https://martinsart.store/" />
+
+	<!-- ===== SEO: Open Graph (Facebook, WhatsApp, LinkedIn) ===== -->
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://martinsart.store/" />
+	<meta property="og:title" content="MartinsArt – Kunst aus Straubing &amp; Regensburg" />
+	<meta property="og:description" content="Handgefertigte Kunstwerke von Straubinger und Regensburger Wahrzeichen – als Unikat kaufen oder individuell anfertigen lassen." />
+	<meta property="og:image" content="https://martinsart.store/images/stadtturm_straubing.jpeg" />
+	<meta property="og:locale" content="de_DE" />
+	<meta property="og:site_name" content="MartinsArt" />
+
+	<!-- ===== SEO: Twitter Card ===== -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="MartinsArt – Kunst aus Straubing &amp; Regensburg" />
+	<meta name="twitter:description" content="Handgefertigte Kunstwerke von Straubinger und Regensburger Wahrzeichen – als Unikat kaufen oder individuell anfertigen lassen." />
+	<meta name="twitter:image" content="https://martinsart.store/images/stadtturm_straubing.jpeg" />
+
+	<!-- ===== SEO: JSON-LD Structured Data ===== -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "LocalBusiness",
+		"name": "MartinsArt",
+		"description": "Handgefertigte Kunstwerke von Martin Rosanka – Wahrzeichen aus Straubing und Regensburg als einzigartige Unikate.",
+		"url": "https://martinsart.store/",
+		"image": "https://martinsart.store/images/stadtturm_straubing.jpeg",
+		"email": "m.rosanka@t-online.de",
+		"telephone": "+4915158752316",
+		"address": {
+			"@type": "PostalAddress",
+			"streetAddress": "Sachsenring 65",
+			"addressLocality": "Straubing",
+			"postalCode": "94315",
+			"addressCountry": "DE"
+		},
+		"founder": {
+			"@type": "Person",
+			"name": "Martin Rosanka"
+		},
+		"hasOfferCatalog": {
+			"@type": "OfferCatalog",
+			"name": "Kunstwerke Portfolio",
+			"itemListElement": [
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Product",
+						"name": "Regensburger Dom (freistehend)",
+						"description": "UNESCO-Welterbe – gotische Meisterarchitektur als handgefertigtes Modell",
+						"image": "https://martinsart.store/images/regensburger_dom.jpeg"
+					},
+					"price": "180",
+					"priceCurrency": "EUR"
+				},
+				{
+					"@type": "Offer",
+					"itemOffered": {
+						"@type": "Product",
+						"name": "Straubinger Stadtturm",
+						"description": "Das Wahrzeichen Straubings, majestätisch in Bausteinen verewigt.",
+						"image": "https://martinsart.store/images/stadtturm_straubing.jpeg"
+					},
+					"price": "100",
+					"priceCurrency": "EUR"
+				}
+			]
+		}
+	}
+	</script>
+
 	<link rel="stylesheet" href="styles.css" />
 	<style>
 		/* mobile-friendly nav (stacked on small screens) */
@@ -128,8 +204,8 @@
 
 	<header id="home" class="hero">
 		<div class="container">
-			<h1>Zeitgenössische Kunst</h1>
-			<p>Handverlesene Werke aus bunten Bausteinen.</p>
+			<h1>Handgefertigte Kunst</h1>
+			<p>Einzigartige Kunstwerke aus bunten Bausteinen – Wahrzeichen aus Straubing &amp; Regensburg, als Unikat oder auf Wunsch angefertigt.</p>
 			
 			<div class="filter-tabs">
 				<button class="filter-btn active" data-filter="all">Alle</button>
@@ -145,7 +221,7 @@
 			<!-- Regensburg: ganz nach oben -->
 			<article class="card" data-category="regensburg"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Freistehend<br>• Rahmen: Nicht vorhanden<br>• Größe: 17,5×33,5×27 cm (B/L/H)">
-				<img src="images/regensburger_dom.jpeg" alt="Regensburger Dom" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom" alt="Regensburger Dom" loading="lazy" />
 				<div class="card-content">
 					<h2>Regensburger Dom</h2>
 					<p class="price">180€</p>
@@ -154,7 +230,7 @@
 			</article>
 			<article class="card" data-category="regensburg"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Preis: 80€<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="images/regensburger_dom_front.jpeg" alt="Regensburger Dom Front" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom_front" alt="Regensburger Dom Front" loading="lazy" />
 				<div class="card-content">
 					<h2>Regensburger Dom – Front</h2>
 					<p class="price">100€</p>
@@ -164,7 +240,7 @@
 
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in buche<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="images/stadtturm_straubing.jpeg" alt="Straubinger Stadtturm" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_straubing" alt="Straubinger Stadtturm" loading="lazy" />
 				<div class="card-content">
 					<h2>Straubinger Stadtturm</h2>
 					<p class="price">100€</p>
@@ -173,7 +249,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="images/peterskirche_fotografin.jpeg" alt="Kirche St. Peter" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/peterskirche_fotografin" alt="Kirche St. Peter" loading="lazy" />
 				<div class="card-content">
 					<h2>Kirche St. Peter</h2>
 					<p class="price">100€</p>
@@ -182,7 +258,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in buche<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="images/wasserturm_straubing.jpeg" alt="Wasserturm Straubing" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/wasserturm_straubing" alt="Wasserturm Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Wasserturm Straubing</h2>
 					<p class="price">100€</p>
@@ -191,7 +267,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Das Design entspricht dem Gebäude vor dem Brand<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="images/rathaus_straubing.jpeg" alt="Rathaus Straubing" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rathaus_straubing" alt="Rathaus Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Rathaus Straubing</h2>
 					<p class="price">80€</p>
@@ -200,7 +276,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="images/geschwungenes_gebauede_straubing.jpeg" alt="Altstadtgebäude (Nanu Nana)" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/geschwungenes_gebauede_straubing" alt="Altstadtgebäude (Nanu Nana)" loading="lazy" />
 				<div class="card-content">
 					<h2>Altstadtgebäude (Nanu Nana)</h2>
 					<p class="price">80€</p>
@@ -209,7 +285,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="images/rechteckiges_steingebauede.jpeg" alt="Schmales Altstadtgebäude Restaurant Namaste" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rechteckiges_steingebauede" alt="Schmales Altstadtgebäude Restaurant Namaste" loading="lazy" />
 				<div class="card-content">
 					<h2>Schmales Altstadtgebäude (Restaurant Namaste)</h2>
 					<p class="price">80€</p>
@@ -218,7 +294,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="images/sparkasseng_straubing.jpeg" alt="Altstadtgebäude Sparkasse" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/sparkasseng_straubing" alt="Altstadtgebäude Sparkasse" loading="lazy" />
 				<div class="card-content">
 					<h2>Altstadtgebäude (Sparkasse)</h2>
 					<p class="price">80€</p>
@@ -227,7 +303,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 38,5×31,5×5,5 cm (B/H/T)">
-				<img src="images/standesamt_straubing.jpeg" alt="Standesamt Straubing" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/standesamt_straubing" alt="Standesamt Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Standesamt Straubing</h2>
 					<p class="price">120€</p>
@@ -236,7 +312,7 @@
 			</article>
 			<article class="card" data-category="straubing"
                      data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in buche<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="images/skyline_straubing_herbstlich.jpeg" alt="Skyline Straubing" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/skyline_straubing_herbstlich" alt="Skyline Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Straubing Sehenswürdigkeiten</h2>
 					<p class="price">100€</p>
@@ -245,7 +321,7 @@
             </article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 15,5×20,5×6 cm (B/H/T)">
-				<img src="images/stadtturm_mini_weihnachtlich.jpeg" alt="Straubinger Stadtturm klein" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_mini_weihnachtlich" alt="Straubinger Stadtturm klein" loading="lazy" />
 				<div class="card-content">
 					<h2>Straubinger Stadtturm klein</h2>
 					<p class="price">30€</p>
@@ -254,7 +330,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Im Ganzen oder angebissen <br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Preis: 50€<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="images/straubinger_herzerl.jpg" alt="Straubinger Herzerl" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/straubinger_herzerl" alt="Straubinger Herzerl" loading="lazy" />
 				<div class="card-content">
 					<h2>Straubinger Herzerl</h2>
 					<p class="price">50€</p>
@@ -263,7 +339,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz, weiß oder buche<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="images/stadtturm_klein_herbstlich.jpeg" alt="Straubinger Stadtturm mittelgroß" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_klein_herbstlich" alt="Straubinger Stadtturm mittelgroß" loading="lazy" />
 				<div class="card-content">
 					<h2>Straubinger Stadtturm mittelgroß</h2>
 					<p class="price">50€</p>
@@ -271,7 +347,7 @@
 				</div>
 			</article>
 			<!--<article class="card" data-category="straubing">
-				<img src="images/friseurin.jpeg" alt="Friseurgebäude" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/friseurin" alt="Friseurgebäude" loading="lazy" />
 				<div class="card-content">
 					<h2>Friseurgebäude</h2>
 					<p class="price">140€</p>
@@ -279,17 +355,17 @@
 				</div>
 			</article>-->
 			<!--<article class="card" data-category="straubing">
-				<img src="images/eisstadion_tigers.jpg" alt="Eisstadion Tigers Straubing" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/eisstadion_tigers" alt="Eisstadion Tigers Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Eisstadion Tigers Straubing</h2>
 					<p class="price">70€</p>
-					<p class="description">Heimat der Straubing Tigers – Eishockey-Leidenschaft in LEGO.</p>
+					<p class="description">Heimat der Straubing Tigers – Eishockey-Leidenschaft.</p>
 				</div>
 			</article>-->
 
 			<article class="card" data-category="straubing"
 				data-details="<strong>Details:</strong><br>• Status: Mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="images/kettenkarussel_volksfest.jpeg" alt="Kettenkarussell Volksfest" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/kettenkarussel_volksfest" alt="Kettenkarussell Volksfest" loading="lazy" />
 				<div class="card-content">
 					<h2>Kettenkarussell am Straubinger Volksfest</h2>
 					<p class="price">50€</p>
@@ -298,7 +374,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 				data-details="<strong>Details:</strong><br>• Status: Mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="images/volksfest_straubing.jpg" alt="Fahrgeschäfte Volksfest Straubing" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/volksfest_straubing" alt="Fahrgeschäfte Volksfest Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Fahrgeschäfte am Straubinger Volksfest</h2>
 					<p class="price">50€</p>
@@ -307,7 +383,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 				data-details="<strong>Details:</strong><br>• Status: Mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Preis: 50€<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="images/riesenrad.jpg" alt="Riesenrad am Straubinger Volksfest" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/riesenrad" alt="Riesenrad am Straubinger Volksfest" loading="lazy" />
 				<div class="card-content">
 					<h2>Riesenrad am Straubinger Volksfest</h2>
 					<p class="price">50€</p>
@@ -316,7 +392,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="images/mni_1.jpeg" alt="Mini1" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_1" alt="Kunstwerk: Altstadtgebäude am Theresienplatz Straubing – Wirtshaus zum Geiss" loading="lazy" />
 				<div class="card-content">
 					<h2>Altstadtgebäude am Theresienplatz (Wirtshaus zum Geiss)</h2>
 					<p class="price">40€</p>
@@ -325,7 +401,7 @@
 			</article>
             <article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="images/mni_2.jpeg" alt="Mini2" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_2" alt="Kunstwerk: Altstadtgebäude Kleidungsgeschäft Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Altstadtgebäude (Kleidungsgeschäft)</h2>
 					<p class="price">40€</p>
@@ -334,7 +410,7 @@
 			</article>
             <article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="images/mini_3.jpeg" alt="Mini3" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_3" alt="Kunstwerk: Kombination Restaurant Namaste und Kleidungsgeschäft Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Kombination Restaurant Namaste und Kleidungsgeschäft</h2>
 					<p class="price">40€</p>
@@ -343,7 +419,7 @@
 			</article>
             <article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="images/mini_4.jpeg" alt="Mini4" loading="lazy" />
+				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_4" alt="Kunstwerk: Altstadtgebäude Café Krönner Straubing" loading="lazy" />
 				<div class="card-content">
 					<h2>Altstadtgebäude (Café Krönner)</h2>
 					<p class="price">40€</p>
@@ -481,7 +557,7 @@
 						<h3>Kontakt speichern</h3>
 						<p class="qr-description">Scannen Sie den QR-Code, um unsere Kontaktdaten direkt zu speichern</p>
 						<div class="qr-code-container">
-							<img src="images/qr_code.png" alt="QR-Code für Kontaktdaten" class="qr-code-image">
+							<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto/martinsart/qr_code" alt="QR-Code für Kontaktdaten" class="qr-code-image">
 						</div>
 					</div>
 				</div>
