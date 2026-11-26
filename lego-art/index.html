@@ -82,116 +82,13 @@
 	</script>
 
 	<link rel="stylesheet" href="styles.css" />
-	<style>
-		/* mobile-friendly nav (stacked on small screens) */
-		.nav-inner {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 12px;
-			padding: 10px 0;
-		}
-		.nav-links {
-			display: flex;
-			gap: 12px;
-			align-items: center;
-		}
-		@media (max-width: 700px) {
-			.nav-inner {
-				flex-direction: column;
-				align-items: center;
-			}
-			.nav-links {
-				flex-wrap: wrap;
-				justify-content: center;
-			}
-			.brand-text { font-size: 1.05rem; }
-		}
-
-		/* Modal: full-screen overlay, scrollable content on mobile */
-		.modal {
-			position: fixed;
-			inset: 0;
-			display: none;
-			align-items: center;
-			justify-content: center;
-			background: rgba(0,0,0,0.6);
-			z-index: 1000;
-			padding: 12px;
-			box-sizing: border-box;
-		}
-		.modal.active { display: flex; }
-		.modal .modal-content {
-			background: #fff;
-			border-radius: 12px;
-			max-width: 960px;
-			width: 100%;
-			max-height: 90vh;
-			overflow: auto;
-			padding: 16px;
-			box-sizing: border-box;
-		}
-
-		/* Modal: grid layout on desktop, stacked on mobile; smaller text for mobile */
-		.modal .modal-content {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 18px;
-			align-items: start;
-			padding: 18px;
-		}
-
-		.modal-image-wrapper {
-			width: 100%;
-			display:flex;
-			align-items:center;
-			justify-content:center;
-		}
-		.modal-image-wrapper img {
-			max-width:100%;
-			max-height:60vh;
-			object-fit:contain;
-			border-radius:8px;
-		}
-
-		.modal-info {
-			overflow:auto;
-			max-height:60vh;
-		}
-		.modal-info h2 { margin-top:0; font-size:1.1rem; }
-		.modal-info .price { font-size:1rem; margin:6px 0; }
-		.modal-info .description { font-size:0.95rem; color:#444; line-height:1.4; }
-
-		@media (max-width: 720px) {
-			.modal .modal-content {
-				grid-template-columns: 1fr;
-				padding: 12px;
-			}
-			.modal-image-wrapper img {
-				max-height:50vh;
-				margin-bottom:8px;
-			}
-			.modal-info {
-				max-height: none;
-				padding-top: 6px;
-			}
-			.modal-info h2 { font-size:1rem; }
-			.modal-info .price { font-size:0.95rem; }
-			.modal-info .description { font-size:0.9rem; }
-		}
-
-		/* ensure modal close button is tappable on mobile */
-		.modal-close {
-			font-size: 1.4rem;
-			padding: 8px 10px;
-			line-height:1;
-		}
-	</style>
 </head>
 <body>
+	<div class="scroll-progress" aria-hidden="true"></div>
 	<nav class="nav">
 		<div class="container nav-inner">
 			<a class="brand" href="#home">
+				<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 				<span class="brand-text">MartinsArt</span>
 			</a>
 			<div class="nav-links">
@@ -203,16 +100,20 @@
 	</nav>
 
 	<header id="home" class="hero">
+		<div class="hero-bg" aria-hidden="true"><div class="hero-bg-img bg-straubing"></div><div class="hero-bg-img bg-regensburg"></div></div>
+		<div class="hero-bricks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 		<div class="container">
 			<h1>Handgefertigte Kunst</h1>
 			<p>Einzigartige Kunstwerke aus bunten Bausteinen – Wahrzeichen aus Straubing &amp; Regensburg, als Unikat oder auf Wunsch angefertigt.</p>
 			
 			<div class="filter-tabs">
+				<span class="filter-indicator" aria-hidden="true"></span>
 				<button class="filter-btn active" data-filter="all">Alle</button>
 				<button class="filter-btn" data-filter="straubing">Straubing</button>
 				<button class="filter-btn" data-filter="regensburg">Regensburg</button>
 			</div>
 		</div>
+		<a class="scroll-cue" href="#gallery" aria-label="Zur Galerie"><span></span></a>
 	</header>
 
 
@@ -221,7 +122,7 @@
 			<!-- Regensburg: ganz nach oben -->
 			<article class="card" data-category="regensburg"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Freistehend<br>• Rahmen: Nicht vorhanden<br>• Größe: 17,5×33,5×27 cm (B/L/H)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom" alt="Regensburger Dom" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/regensburger_dom 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/regensburger_dom 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Regensburger Dom" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Regensburger Dom</h2>
 					<p class="price">180€</p>
@@ -230,7 +131,7 @@
 			</article>
 			<article class="card" data-category="regensburg"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Preis: 80€<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom_front" alt="Regensburger Dom Front" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom_front" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/regensburger_dom_front 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/regensburger_dom_front 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/regensburger_dom_front 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Regensburger Dom Front" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Regensburger Dom – Front</h2>
 					<p class="price">100€</p>
@@ -240,7 +141,7 @@
 
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in buche<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_straubing" alt="Straubinger Stadtturm" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/stadtturm_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/stadtturm_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Straubinger Stadtturm" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Straubinger Stadtturm</h2>
 					<p class="price">100€</p>
@@ -249,7 +150,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/peterskirche_fotografin" alt="Kirche St. Peter" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/peterskirche_fotografin" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/peterskirche_fotografin 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/peterskirche_fotografin 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/peterskirche_fotografin 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Kirche St. Peter" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Kirche St. Peter</h2>
 					<p class="price">100€</p>
@@ -258,7 +159,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in buche<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/wasserturm_straubing" alt="Wasserturm Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/wasserturm_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/wasserturm_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/wasserturm_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/wasserturm_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Wasserturm Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Wasserturm Straubing</h2>
 					<p class="price">100€</p>
@@ -267,7 +168,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Das Design entspricht dem Gebäude vor dem Brand<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rathaus_straubing" alt="Rathaus Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rathaus_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/rathaus_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rathaus_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/rathaus_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Rathaus Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Rathaus Straubing</h2>
 					<p class="price">80€</p>
@@ -276,7 +177,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/geschwungenes_gebauede_straubing" alt="Altstadtgebäude (Nanu Nana)" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/geschwungenes_gebauede_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/geschwungenes_gebauede_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/geschwungenes_gebauede_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/geschwungenes_gebauede_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Altstadtgebäude (Nanu Nana)" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Altstadtgebäude (Nanu Nana)</h2>
 					<p class="price">80€</p>
@@ -285,7 +186,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rechteckiges_steingebauede" alt="Schmales Altstadtgebäude Restaurant Namaste" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rechteckiges_steingebauede" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/rechteckiges_steingebauede 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/rechteckiges_steingebauede 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/rechteckiges_steingebauede 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Schmales Altstadtgebäude Restaurant Namaste" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Schmales Altstadtgebäude (Restaurant Namaste)</h2>
 					<p class="price">80€</p>
@@ -294,7 +195,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 23×32×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/sparkasseng_straubing" alt="Altstadtgebäude Sparkasse" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/sparkasseng_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/sparkasseng_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/sparkasseng_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/sparkasseng_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Altstadtgebäude Sparkasse" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Altstadtgebäude (Sparkasse)</h2>
 					<p class="price">80€</p>
@@ -303,7 +204,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 38,5×31,5×5,5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/standesamt_straubing" alt="Standesamt Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/standesamt_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/standesamt_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/standesamt_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/standesamt_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Standesamt Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Standesamt Straubing</h2>
 					<p class="price">120€</p>
@@ -312,7 +213,7 @@
 			</article>
 			<article class="card" data-category="straubing"
                      data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in buche<br>• Größe: 25×50×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/skyline_straubing_herbstlich" alt="Skyline Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/skyline_straubing_herbstlich" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/skyline_straubing_herbstlich 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/skyline_straubing_herbstlich 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/skyline_straubing_herbstlich 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Skyline Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Straubing Sehenswürdigkeiten</h2>
 					<p class="price">100€</p>
@@ -321,7 +222,7 @@
             </article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 15,5×20,5×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_mini_weihnachtlich" alt="Straubinger Stadtturm klein" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_mini_weihnachtlich" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/stadtturm_mini_weihnachtlich 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_mini_weihnachtlich 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/stadtturm_mini_weihnachtlich 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Straubinger Stadtturm klein" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Straubinger Stadtturm klein</h2>
 					<p class="price">30€</p>
@@ -330,7 +231,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			         data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Im Ganzen oder angebissen <br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Preis: 50€<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/straubinger_herzerl" alt="Straubinger Herzerl" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/straubinger_herzerl" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/straubinger_herzerl 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/straubinger_herzerl 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/straubinger_herzerl 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Straubinger Herzerl" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Straubinger Herzerl</h2>
 					<p class="price">50€</p>
@@ -339,7 +240,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Verfügbar mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz, weiß oder buche<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_klein_herbstlich" alt="Straubinger Stadtturm mittelgroß" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_klein_herbstlich" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/stadtturm_klein_herbstlich 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/stadtturm_klein_herbstlich 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/stadtturm_klein_herbstlich 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Straubinger Stadtturm mittelgroß" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Straubinger Stadtturm mittelgroß</h2>
 					<p class="price">50€</p>
@@ -347,7 +248,7 @@
 				</div>
 			</article>
 			<!--<article class="card" data-category="straubing">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/friseurin" alt="Friseurgebäude" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/friseurin" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/friseurin 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/friseurin 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/friseurin 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Friseurgebäude" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Friseurgebäude</h2>
 					<p class="price">140€</p>
@@ -355,7 +256,7 @@
 				</div>
 			</article>-->
 			<!--<article class="card" data-category="straubing">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/eisstadion_tigers" alt="Eisstadion Tigers Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/eisstadion_tigers" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/eisstadion_tigers 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/eisstadion_tigers 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/eisstadion_tigers 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Eisstadion Tigers Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Eisstadion Tigers Straubing</h2>
 					<p class="price">70€</p>
@@ -365,7 +266,7 @@
 
 			<article class="card" data-category="straubing"
 				data-details="<strong>Details:</strong><br>• Status: Mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/kettenkarussel_volksfest" alt="Kettenkarussell Volksfest" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/kettenkarussel_volksfest" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/kettenkarussel_volksfest 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/kettenkarussel_volksfest 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/kettenkarussel_volksfest 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Kettenkarussell Volksfest" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Kettenkarussell am Straubinger Volksfest</h2>
 					<p class="price">50€</p>
@@ -374,7 +275,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 				data-details="<strong>Details:</strong><br>• Status: Mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/volksfest_straubing" alt="Fahrgeschäfte Volksfest Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/volksfest_straubing" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/volksfest_straubing 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/volksfest_straubing 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/volksfest_straubing 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Fahrgeschäfte Volksfest Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Fahrgeschäfte am Straubinger Volksfest</h2>
 					<p class="price">50€</p>
@@ -383,7 +284,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 				data-details="<strong>Details:</strong><br>• Status: Mit Wartezeit<br>• Ausführung: Im Rahmen<br>• Rahmen: Holz mit Glas in schwarz oder weiß<br>• Preis: 50€<br>• Größe: 27×27×6 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/riesenrad" alt="Riesenrad am Straubinger Volksfest" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/riesenrad" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/riesenrad 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/riesenrad 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/riesenrad 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Riesenrad am Straubinger Volksfest" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Riesenrad am Straubinger Volksfest</h2>
 					<p class="price">50€</p>
@@ -392,7 +293,7 @@
 			</article>
 			<article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_1" alt="Kunstwerk: Altstadtgebäude am Theresienplatz Straubing – Wirtshaus zum Geiss" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_1" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/mni_1 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_1 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/mni_1 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Kunstwerk: Altstadtgebäude am Theresienplatz Straubing – Wirtshaus zum Geiss" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Altstadtgebäude am Theresienplatz (Wirtshaus zum Geiss)</h2>
 					<p class="price">40€</p>
@@ -401,7 +302,7 @@
 			</article>
             <article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_2" alt="Kunstwerk: Altstadtgebäude Kleidungsgeschäft Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_2" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/mni_2 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mni_2 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/mni_2 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Kunstwerk: Altstadtgebäude Kleidungsgeschäft Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Altstadtgebäude (Kleidungsgeschäft)</h2>
 					<p class="price">40€</p>
@@ -410,7 +311,7 @@
 			</article>
             <article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_3" alt="Kunstwerk: Kombination Restaurant Namaste und Kleidungsgeschäft Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_3" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/mini_3 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_3 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/mini_3 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Kunstwerk: Kombination Restaurant Namaste und Kleidungsgeschäft Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Kombination Restaurant Namaste und Kleidungsgeschäft</h2>
 					<p class="price">40€</p>
@@ -419,7 +320,7 @@
 			</article>
             <article class="card" data-category="straubing"
 			data-details="<strong>Details:</strong><br>• Status: Sofort verfügbar<br>• Ausführung: Im Rahmen<br>• Rahmen aus Bausteinen ohne Glas oder Holz mit Glas in schwarz oder weiß<br>• Größe: 16×16×5 cm (B/H/T)">
-				<img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_4" alt="Kunstwerk: Altstadtgebäude Café Krönner Straubing" loading="lazy" />
+				<div class="card-media"><img src="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_4" srcset="https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_480/martinsart/mini_4 480w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_800/martinsart/mini_4 800w, https://res.cloudinary.com/dgj3qu43a/image/upload/f_auto,q_auto,w_1200/martinsart/mini_4 1200w" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 380px" alt="Kunstwerk: Altstadtgebäude Café Krönner Straubing" loading="lazy" decoding="async" /></div>
 				<div class="card-content">
 					<h2>Altstadtgebäude (Café Krönner)</h2>
 					<p class="price">40€</p>
@@ -433,7 +334,7 @@
 	<section id="about" class="about-section">
 		<div class="about-background-overlay"></div>
 		<div class="container">
-			<div class="about-content">
+			<div class="about-content reveal">
 				<h2 class="about-title">Handgefertigte Unikate</h2>
 				<p class="about-lead">Jedes Werk eine Unikat-Kreation aus bunten Bausteinen</p>
 				
@@ -473,11 +374,11 @@
 
 	<section id="kontakt" class="contact">
 		<div class="container">
-			<h2>Kontakt</h2>
-			<p class="contact-intro">Haben Sie Interesse an einem Kunstwerk? Zögern Sie nicht, uns zu kontaktieren.</p>
+			<h2 class="reveal">Kontakt</h2>
+			<p class="contact-intro reveal">Haben Sie Interesse an einem Kunstwerk? Zögern Sie nicht, uns zu kontaktieren.</p>
 			
 			<!-- Kontaktformular -->
-			<div class="contact-form-wrapper">
+			<div class="contact-form-wrapper reveal">
 				<form class="contact-form" id="contactForm">
 						<!-- Web3Forms Access Key -->
 						<input type="hidden" name="access_key" value="955cd944-a67a-4e7f-97d2-6761e2f86f4c" />
@@ -508,7 +409,7 @@
 
 				<!-- Kontaktdaten und QR-Code nebeneinander -->
 				<div class="contact-grid">
-					<div class="contact-info-card">
+					<div class="contact-info-card reveal">
 						<h3>Kontaktdaten</h3>
 						
 						<div class="contact-item">
@@ -553,7 +454,7 @@
 						</div>
 					</div>
 
-					<div class="qr-code-card">
+					<div class="qr-code-card reveal">
 						<h3>Kontakt speichern</h3>
 						<p class="qr-description">Scannen Sie den QR-Code, um unsere Kontaktdaten direkt zu speichern</p>
 						<div class="qr-code-container">
@@ -567,6 +468,7 @@
 
 	
     <footer class="footer">
+		<div class="footer-bricks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="container">
             <div class="footer-content">
                 <p>&copy; 2026 MartinsArt. Alle Rechte vorbehalten.</p>
